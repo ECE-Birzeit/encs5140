@@ -1,14 +1,20 @@
-# ENCS5140 · Real-Time and Interfacing Techniques Laboratory (current manual)
+<a href="https://encs5140.birzeit.me"><img src="public/og.png" alt="ENCS5140 Real-Time and Interfacing Techniques Laboratory" width="100%"></a>
 
-This semester's ENCS5140 lab manual at Birzeit University, rewritten as a website: the same experiments and content as the department's manual, in eleven pages across five modules (Arduino, LabVIEW, Mbed, Raspberry Pi, and RTOS and multiprocessing). The redesigned lab on one microcontroller lives in a separate repository, [encs5140](https://github.com/ECE-Birzeit/encs5140).
+# ENCS5140 · Real-Time and Interfacing Techniques Laboratory
+
+This semester's ENCS5140 lab manual at Birzeit University, rewritten as a website: the same experiments and content as the department's manual, in eleven pages across five modules (Arduino, LabVIEW, Mbed, Raspberry Pi, and RTOS and multiprocessing). 
+
+**[Open the manual](https://encs5140.birzeit.me)** · [Setup guide](https://encs5140.birzeit.me/setup/) · [All labs](https://birzeit.me)
+
+The proposed redesign of the lab on one microcontroller lives in a separate repository, [encs5140-new](https://github.com/ECE-Birzeit/encs5140-new).
 
 ## Run it locally
 
 Requires [Node.js](https://nodejs.org) 24 and npm.
 
 ```sh
-git clone https://github.com/ECE-Birzeit/encs5140-legacy.git
-cd encs5140-legacy
+git clone https://github.com/ECE-Birzeit/encs5140.git
+cd encs5140
 npm ci
 npm run dev        # http://localhost:5173, reloads as you edit
 ```
