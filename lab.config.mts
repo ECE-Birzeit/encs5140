@@ -13,7 +13,7 @@ export default {
   // Where the site lives: encsXXXX.birzeit.me (ask the birzeit.me admin to point the subdomain here),
   // and the GitHub repository, for "Edit this page" links
   host: 'encs5140.birzeit.me',
-  repo: 'ECE-Birzeit/encs5140',
+  repo: 'ECE-Birzeit/encs5140-legacy',   // becomes ECE-Birzeit/encs5140 once the repos swap names
 
   // Shown on link previews and the home page: the boards, tools or languages the lab uses
   platform: 'Arduino · LabVIEW · Mbed · Raspberry Pi · ESP32 · Linux',
@@ -22,8 +22,16 @@ export default {
   // Taken: red 4110, blue 4101, orange 5150, teal 5101. ENCS5140 is green, a scope trace's colour.
   accent: { light: '#15803d', dark: '#4ade80' },
 
-  // No single board, so no pinout panel
-  pinout: null as null | { boards: { key: string; label: string }[]; width: number },
+  // The pinout panel: one tab per board, drawings in public/images/pinout/ (scripts/draw-pinout-*.py)
+  pinout: {
+    boards: [
+      { key: 'uno', label: 'Arduino Uno' },
+      { key: 'mbed', label: 'mbed LPC1768' },
+      { key: 'raspberry-pi', label: 'Raspberry Pi' },
+      { key: 'esp32', label: 'ESP32 DevKit' },
+    ],
+    width: 2200,
+  } as null | { boards: { key: string; label: string }[]; width: number },
 
   // The department's manual as a PDF in public/, or null when there isn't one
   manual: null as string | null,

@@ -9,6 +9,7 @@ Each tool has its own page. Set up the one your next experiment needs before the
 
 | Tool | Used in |
 | --- | --- |
+| [Board pinouts](./pinout) | Every experiment: the Uno, mbed, Raspberry Pi and ESP32 headers |
 | [Arduino IDE](./arduino) | Experiments 1, 2, 3 and 5 |
 | [LabVIEW and LINX](./labview) | Experiments 4 and 5 |
 | [Mbed Studio](./mbed) | Experiment 6 |
