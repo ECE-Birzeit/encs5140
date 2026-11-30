@@ -13,7 +13,7 @@ export default {
   // Where the site lives: encsXXXX.birzeit.me (ask the birzeit.me admin to point the subdomain here),
   // and the GitHub repository, for "Edit this page" links
   host: 'encs5140.birzeit.me',
-  repo: 'ECE-Birzeit/encs5140-legacy',   // becomes ECE-Birzeit/encs5140 once the repos swap names
+  repo: 'ECE-Birzeit/encs5140',
 
   // Shown on link previews and the home page: the boards, tools or languages the lab uses
   platform: 'Arduino · LabVIEW · Mbed · Raspberry Pi · ESP32 · Linux',
