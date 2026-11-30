@@ -42,9 +42,21 @@ export default {
 
   // Three short cards on the home page
   features: [
-    { title: 'This semester\'s manual', details: 'The current ENCS5140 experiments, rewritten step by step: Arduino, LabVIEW, Mbed, Raspberry Pi, FreeRTOS on the ESP32, and Linux processes and threads.' },
-    { title: 'Code you can copy', details: 'Every program from the manual as a clean listing with a copy button, ready to paste into the Arduino IDE, Mbed Studio or a Linux terminal.' },
-    { title: 'Works offline', details: 'Install the site from the browser menu and every page, image and code listing opens without internet.' },
+    {
+      icon: { src: '/icons/arduino.svg', alt: 'Arduino', width: 28, height: 28, wrap: true },
+      title: 'Arduino and Serial Buses',
+      details: 'Read sensors and handle interrupts on the Arduino Uno, then connect boards over UART and I²C with an LCD and a temperature sensor.',
+    },
+    {
+      icon: { src: '/icons/raspberrypi.svg', alt: 'Raspberry Pi', width: 28, height: 28, wrap: true },
+      title: 'LabVIEW, Mbed and Raspberry Pi',
+      details: 'Build virtual instruments in LabVIEW and drive the Arduino from them, then program the mbed LPC1768 and the Raspberry Pi\'s GPIO, camera and sensors.',
+    },
+    {
+      icon: { src: '/icons/timer.svg', alt: 'Timer', width: 28, height: 28, wrap: true },
+      title: 'Real-Time and Multiprocessing',
+      details: 'Run FreeRTOS tasks and queues on the ESP32, then work with Linux processes, signals, pipes, semaphores, shared memory, threads and sockets.',
+    },
   ],
 
   // Experiments that aren't written yet, listed (without a link) in the Experiment Navigator
