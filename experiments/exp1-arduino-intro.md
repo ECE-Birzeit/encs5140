@@ -207,7 +207,7 @@ For more about interfacing hardware with Arduino, see [Interfacing with hardware
 
 ### Part 2: Hardware interrupts
 
-1. Connect a push button to digital pin 2 on the Arduino Uno.
+1. Connect a push button between digital pin 2 and GND on the Arduino Uno. The code turns on the pin's internal pull-up resistor, so no external resistor is needed.
 2. Copy the code below into the Arduino IDE, then compile and upload it to the board.
 3. Explain how the code works.
 

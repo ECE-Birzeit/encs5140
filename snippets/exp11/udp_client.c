@@ -38,7 +38,11 @@ int main() {
 	sendto(sockfd, (char *)data_send, strlen(data_send), MSG_CONFIRM, (const struct sockaddr *) &servaddr, sizeof(servaddr)); 
 	printf("message sent.\n"); 
 	/* MSG_WAITALL: Wait all the fragments of a message */
-	n = recvfrom(sockfd, (char *)buffer, MAXLINE, MSG_WAITALL, (struct sockaddr *) &servaddr, &len); 
+	n = recvfrom(sockfd, (char *)buffer, MAXLINE - 1, MSG_WAITALL, (struct sockaddr *) &servaddr, &len); // MAXLINE - 1 leaves room for the '\0'
+	if (n < 0) {
+		perror("recvfrom");
+		exit(EXIT_FAILURE);
+	}
 	buffer[n] = '\0'; // End of the string
 	printf("Server reply: %s\n", buffer); 
 

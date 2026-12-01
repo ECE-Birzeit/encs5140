@@ -17,3 +17,5 @@ Each tool has its own page. Set up the one your next experiment needs before the
 | [ESP32 in the Arduino IDE](./esp32) | Experiment 8 and the course project |
 | [ESP32 and Blynk](./blynk) | The course project |
 | [Linux and gcc](./linux) | Experiments 9, 10 and 11 |
+
+The example programs have a few bugs from the printed manual fixed: [Code Corrections](./corrections) lists each one.

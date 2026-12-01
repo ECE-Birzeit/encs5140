@@ -39,7 +39,8 @@ int main(){
     while(1){
 
       printf("Type a sentence to send to server:\n");
-      fgets(buffer,1024,stdin);
+      if(fgets(buffer,1024,stdin) == NULL) // Ctrl+D (end of input): stop
+        exit(0);
       printf("You typed: %s",buffer);
 
       nBytes2 = strlen(buffer) + 1;
@@ -51,6 +52,10 @@ int main(){
     		exit(1);
       }
       nbytes = read(fd, buffer, 1024); // notice in "read" you have to specify the max size of the data to be received
+      if(nbytes <= 0) { // 0: the server closed the connection; -1: an error
+        printf("Server closed the connection\n");
+        exit(0);
+      }
       printf("Received from server: %s\n",buffer);
 
     }

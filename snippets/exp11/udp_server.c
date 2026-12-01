@@ -45,7 +45,11 @@ int main() {
 	len = sizeof(cliaddr); // len is a value/result argument 
 	
 	while (1){
-		n = recvfrom(sockfd, (char *)buffer, MAXLINE, MSG_WAITALL, ( struct sockaddr *) &cliaddr, &len); 
+		n = recvfrom(sockfd, (char *)buffer, MAXLINE - 1, MSG_WAITALL, ( struct sockaddr *) &cliaddr, &len); // MAXLINE - 1 leaves room for the '\0'
+		if (n < 0) {
+			perror("recvfrom");
+			continue;
+		}
 		buffer[n] = '\0'; 
 		printf("Client name: %s", buffer);
 		snprintf(response, sizeof(response), "HELLO %s", buffer);

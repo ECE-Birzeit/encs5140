@@ -19,14 +19,18 @@ float measure_distance()
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
 
-  // Wait for echo start
-  while (digitalRead(ECHO) == LOW);
+  // Wait for echo start. Give up after 30 ms (no sensor, or nothing in range):
+  // a loop with no way out would freeze this task.
+  int64_t wait_start = micros();
+  while (digitalRead(ECHO) == LOW)
+    if (micros() - wait_start > 30000) return -1;
 
   // Record start time
   int64_t start = micros();
 
-  // Wait for echo end
-  while (digitalRead(ECHO) == HIGH);
+  // Wait for echo end (at most 30 ms, about 5 m)
+  while (digitalRead(ECHO) == HIGH)
+    if (micros() - start > 30000) return -1;
 
   // Record end time
   int64_t end = micros();
@@ -55,7 +59,7 @@ void led_task(void *pv)
   {
     if (xQueueReceive(q, &d, portMAX_DELAY)) // Receive distance from queue
     {
-      digitalWrite(LED_R, d < 10);             // Red if distance < 10 cm
+      digitalWrite(LED_R, d >= 0 && d < 10);   // Red if distance < 10 cm (-1: no reading, all off)
       digitalWrite(LED_Y, d >= 10 && d < 20);  // Yellow if 10 <= distance < 20 cm
       digitalWrite(LED_G, d >= 20);            // Green if distance >= 20 cm
     }

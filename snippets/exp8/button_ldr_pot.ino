@@ -12,7 +12,13 @@ volatile bool enabled = true;
 
 // Button interrupt
 void IRAM_ATTR button_isr() {
-  enabled = !enabled; // Toggle LED enabled state
+  // The contacts bounce, so one press fires several interrupts:
+  // accept only one per 200 ms.
+  static unsigned long last = 0;
+  if (millis() - last > 200) {
+    enabled = !enabled; // Toggle LED enabled state
+    last = millis();
+  }
 }
 
 // Blink LED task

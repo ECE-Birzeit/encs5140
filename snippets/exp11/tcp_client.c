@@ -33,12 +33,13 @@ int main(){
     printf("Waiting for respose..\n");	
     
     /* receive a message from a socket */	
-    if(recv(sock, data_received, sizeof(data_received) - 1, 0 ) == -1){
+    ssize_t n = recv(sock, data_received, sizeof(data_received) - 1, 0 );
+    if(n == -1){
         printf("Error !! cannot get response\n");
 		exit(1);
 	}
     else {
-        data_received[sizeof(data_received) - 1] = '\0'; // make sure the text ends
+        data_received[n] = '\0'; // end the text right after the bytes received
         printf("\nResponse Received is : %s", data_received);
     }
 	

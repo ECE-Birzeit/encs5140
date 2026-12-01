@@ -21,8 +21,11 @@ int main(){
 	*/
     memset(&ServerIp,0,sizeof(ServerIp) );
 	
-    /* Forcefully attaching socket to the port 9090 */
-    if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT, &opt, sizeof(opt))) 
+    /* Forcefully attaching socket to the port 9090.
+       SO_REUSEADDR and SO_REUSEPORT are option numbers, not bit flags,
+       so each one needs its own setsockopt call. */
+    if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) ||
+        setsockopt(sock, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt)))
     { 
         perror("setsockopt"); 
         exit(EXIT_FAILURE); 

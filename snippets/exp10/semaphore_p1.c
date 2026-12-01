@@ -15,16 +15,15 @@ int main() {
 	sem_t *m;
 	// The name should be unique "mysemaphore1".
 	// 2nd argument (O_CREAT): if the semaphore does not exist, create it.
-	// 4th argument is the initial value; you can also use sem_init as below.
-	if ((m = sem_open("mysemaphore1", O_CREAT, 0644, 1)) == SEM_FAILED) {
+	// 4th argument is the initial value: 0, so p1 waits for p2.
+	// sem_unlink first removes a semaphore left over from an earlier run,
+	// so every run starts from 0. (sem_init is only for unnamed semaphores:
+	// never call it on a semaphore that sem_open returned.)
+	sem_unlink("mysemaphore1");
+	if ((m = sem_open("mysemaphore1", O_CREAT, 0644, 0)) == SEM_FAILED) {
 		perror("semaphore initialization");
 		exit(1);
 	}
-	/* Semaphore initialization */
-	// 2nd argument makes it sharable with other processes.
-	// If it is 0, it is sharable only within the process (threads).
-	// 3rd argument is the initial value of the semaphore: 0, so p1 waits for p2.
-	sem_init(m, 1, 0);
 
 
 	printf("Process 1 is waiting for p2 to finish.\n");
@@ -36,5 +35,7 @@ int main() {
 	sleep(2);
 	printf("Process 1 has finished the work in the CRITICAL SECTION.\n");
 	sem_post(m); // release the semaphore
+	sem_close(m);
+	sem_unlink("mysemaphore1"); // remove it from the system
 	return 0;
 }

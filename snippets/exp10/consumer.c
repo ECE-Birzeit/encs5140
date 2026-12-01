@@ -40,10 +40,12 @@ int main(int argc, char *argv[])
     }
 
     sleep_limit = atoi(argv[1]) % 20;
+    if (sleep_limit <= 0)               /* 0 or 20 would make rand() % sleep_limit divide by 0 */
+        sleep_limit = 1;
     i = 20 - sleep_limit;
 
     srand((unsigned) getpid());
-    while (i) {
+    while (i--) {
         acquire.sem_num = TO_CONSUME;
 
         if (semop(semid, &acquire, 1) == -1) {

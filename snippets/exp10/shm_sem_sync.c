@@ -36,9 +36,9 @@ int main(){
 	shmid = shmget(2009,SHMSIZE,0666 | IPC_CREAT);
 	shm = (int *)shmat(shmid,0,0);
 
+	*shm = 1000; /* Set before fork(), so the parent can't change it first */
 	if (fork() == 0)
 	{
-		*shm =1000;
 		while(1)
 		{
 			sem_wait(m);

@@ -24,14 +24,17 @@ void setup() {
 }
 
 void loop() {
-  Wire.requestFrom(50, 2);   // request 2 bytes from slave device #50
+  // request 2 bytes from slave device #50. requestFrom() waits for the
+  // transfer and returns how many bytes arrived: 0 if the slave didn't answer.
+  if (Wire.requestFrom(50, 2) != 2) {
+    Serial.println("No answer from the slave");
+    delay(1000);
+    return;
+  }
   int res;                   // result from I2C reading
-  byte MSB = Wire.read();    /* receive a byte MSB (NOTE: the function is
-                                blocking, so it would not continue the code
-                                until a byte reaches it) */
-  byte LSB = Wire.read();    /* receive a byte LSB (NOTE: the function is
-                                blocking, so it would not continue the code
-                                until a byte reaches it) */
+  byte MSB = Wire.read();    /* receive a byte MSB (Wire.read() doesn't wait:
+                                it returns a byte requestFrom() already received) */
+  byte LSB = Wire.read();    /* receive a byte LSB */
   res = ((MSB << 8) | LSB);
 
   Serial.print("MSB = ");

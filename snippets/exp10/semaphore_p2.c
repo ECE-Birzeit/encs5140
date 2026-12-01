@@ -14,9 +14,9 @@ int main() {
 	// Open the same named semaphore that p1 uses.
 	sem_t *m;
 	// The name must match the one in p1 ("mysemaphore1").
-	// 2nd argument (O_CREAT): if the semaphore does not exist, create it.
-	if ((m = sem_open("mysemaphore1", O_CREAT, 0644, 1)) == SEM_FAILED) {
-		perror("semaphore initialization");
+	// No O_CREAT: open the semaphore p1 created, and fail if p1 isn't running.
+	if ((m = sem_open("mysemaphore1", 0)) == SEM_FAILED) {
+		perror("sem_open (start p1 first)");
 		exit(1);
 	}
 	/*
@@ -27,6 +27,7 @@ int main() {
 	printf("Process 2 has finished its CRITICAL SECTION.\n");
 
 	sem_post(m); // release the semaphore to let p1 enter its critical section
+	sem_close(m);
 
 	return 0;
 }

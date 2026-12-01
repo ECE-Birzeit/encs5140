@@ -28,8 +28,16 @@ int main() {
     serverAddr.sin_addr.s_addr = inet_addr("127.0.0.1");
     // memset(serverAddr.sin_zero, '\0', sizeof serverAddr.sin_zero);
 
-    /*Bind socket with address struct*/
-    bind(fd, (struct sockaddr *) &serverAddr, sizeof(serverAddr));
+    /*Let the server restart right away on the same port*/
+    int opt = 1;
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+
+    /*Bind socket with address struct. If it fails (port in use), stop:
+      listen() would otherwise pick a random port and clients couldn't connect*/
+    if(bind(fd, (struct sockaddr *) &serverAddr, sizeof(serverAddr)) < 0) {
+        perror("bind");
+        exit(1);
+    }
 
     /*Initialize size variable to be used later on*/
     addr_size = sizeof(clientAddr);

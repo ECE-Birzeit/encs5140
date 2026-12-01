@@ -8,6 +8,7 @@
 #include <sys/ipc.h>
 #include <sys/sem.h>
 #include <unistd.h>
+#include <errno.h>
 
 /* This declaration is *MISSING* in many environments.
    It should be in <sys/sem.h> but often is not. If you receive a
@@ -37,13 +38,21 @@ int main(void)
     /*
      * Access the semaphore set.
      */
-    if ((sem1 = semget((int) ipc_key, 1, IPC_CREAT | 0666)) != -1) {
+    /*
+     * Only the program that creates the semaphore sets it to 1 (IPC_EXCL fails
+     * if it already exists). Setting it again would release a lock that the
+     * other program may be holding right now.
+     */
+    if ((sem1 = semget((int) ipc_key, 1, IPC_CREAT | IPC_EXCL | 0666)) != -1) {
         arg.array = initSem;
 
         if (semctl(sem1, 0, SETALL, arg) == -1) {
             perror("semctl -- write_sem -- initialization");
             exit(1);
         }
+    }
+    else if (errno == EEXIST && (sem1 = semget((int) ipc_key, 1, 0666)) != -1) {
+        /* Already created and set by the other program: just use it. */
     }
     else {
         perror("semget -- write_sem -- access file");
@@ -52,7 +61,7 @@ int main(void)
 
     while (1) {
         printf("New string: ");
-        scanf("%s", &string[0]);
+        scanf("%127s", string); /* at most 127 characters: string has 128 */
 
         acquire.sem_num = SEM_FILE;
 

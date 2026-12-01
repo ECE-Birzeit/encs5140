@@ -40,7 +40,7 @@ BLYNK_WRITE(V1) {
     // Turn LED ON
     digitalWrite(ledPin, HIGH);
     lcd.print(0, 0, "LED State: ");
-    lcd.print(0, 1, "ON");
+    lcd.print(0, 1, "ON ");   // the space covers the last F of "OFF"
   } else {
     // Turn LED OFF
     digitalWrite(ledPin, LOW);

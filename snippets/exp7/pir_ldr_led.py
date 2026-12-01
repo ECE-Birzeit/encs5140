@@ -22,6 +22,8 @@ def RCtime(RCpin):
     GPIO.setup(RCpin, GPIO.IN)
     while (GPIO.input(RCpin) == GPIO.LOW):
         reading += 1
+        if reading > 100000:   # LDR or capacitor not connected: stop waiting
+            break
     return reading
 
 def motion(mpin):
@@ -30,16 +32,20 @@ def motion(mpin):
     return motionstate
 
 while True:
-    if motion(MOTION_PIN) == True and RCtime(RC_PIN) > THRESHOLD:
+    # Read each sensor once per loop, so every test uses the same readings
+    moving = motion(MOTION_PIN)
+    light = RCtime(RC_PIN)
+
+    if moving == True and light > THRESHOLD:
         print("Motion Detected - Light Off")
         GPIO.output(LED_PIN, False)
         time.sleep(2)
 
-    elif motion(MOTION_PIN) == True and RCtime(RC_PIN) < THRESHOLD:
+    elif moving == True and light <= THRESHOLD:
         print("Motion Detected - Light On")
         GPIO.output(LED_PIN, True)
 
-    elif motion(MOTION_PIN) == False and RCtime(RC_PIN) > THRESHOLD:
+    else:
         print("No Motion - Light Off")
         GPIO.output(LED_PIN, False)
 
