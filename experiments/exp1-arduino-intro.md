@@ -42,7 +42,7 @@ The Arduino programming language is an implementation of Wiring, a similar physi
 
 Many other microcontroller platforms offer similar functions, for example the Parallax Basic Stamp, Netmedia's BX-24, Phidgets and MIT's Handyboard. All of them hide the messy details of microcontroller programming in an easy-to-use package. Arduino does the same, and it has some advantages for teachers, students and hobbyists:
 
-- **Inexpensive.** Arduino boards cost less than most other platforms. The cheapest version can be assembled by hand, and even the pre-assembled boards cost less than $50.
+- **Inexpensive.** Arduino boards cost less than most other platforms. The cheapest version can be assembled by hand, and even the pre-assembled boards cost less than \$50.
 - **Cross-platform.** The Arduino software runs on Windows, macOS and Linux. Most microcontroller systems run on Windows only.
 - **Simple, clear programming environment.** The IDE is easy for beginners and flexible enough for advanced users. It is based on the Processing environment, so students who learned Processing will find it familiar.
 - **Open-source, extensible software.** The software is published as open-source tools. You can extend the language with C++ libraries. If you want the technical details, you can move from Arduino to the AVR C language it is based on, and you can add AVR C code directly to your Arduino programs.
@@ -74,9 +74,9 @@ The easiest way to measure a resistive sensor is to connect one end to power and
 
 The voltage divider rule gives the voltage at the analog input:
 
-```text
-Vo = Vcc × R / (R + Photocell)
-```
+$$
+V_o = V_{cc} \times \frac{R}{R + \text{Photocell}}
+$$
 
 The voltage is proportional to the inverse of the photocell resistance, which is in turn inversely proportional to the light level.
 
@@ -142,9 +142,9 @@ The clock-select bits CS12, CS11 and CS10 in `TCCR1B` set the prescaler:
 
 You can select a different clock source for each timer independently. The timer value is:
 
-```text
-Timer value = 2^16 - (16 MHz / (Prescaler × Frequency))
-```
+$$
+\text{Timer value} = 2^{16} - \frac{16\ \text{MHz}}{\text{Prescaler} \times \text{Frequency}}
+$$
 
 To find the timer value for a frequency (for example 2 Hz with Timer1):
 
