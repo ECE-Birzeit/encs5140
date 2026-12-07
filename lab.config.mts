@@ -1,5 +1,5 @@
 // Everything about this lab in one place. Edit this file, then write pages in experiments/ and setup/:
-// the sidebar, the Experiment Navigator, the home page, link previews, the favicon and app icons all
+// the sidebar, the Lab Overview, the home page, link previews, the favicon and app icons all
 // follow from it. See README.md.
 import type { DefaultTheme } from 'vitepress'
 
@@ -40,26 +40,11 @@ export default {
   // dashboard counts it. Leave as is.
   analytics: 'G-K834Q72PP9',
 
-  // Three short cards on the home page
-  features: [
-    {
-      icon: { src: '/icons/arduino.svg', alt: 'Arduino', width: 28, height: 28, wrap: true },
-      title: 'Arduino and Serial Buses',
-      details: 'Read sensors and handle interrupts on the Arduino Uno, then connect boards over UART and I²C with an LCD and a temperature sensor.',
-    },
-    {
-      icon: { src: '/icons/raspberrypi.svg', alt: 'Raspberry Pi', width: 28, height: 28, wrap: true },
-      title: 'LabVIEW, Mbed and Raspberry Pi',
-      details: 'Build virtual instruments in LabVIEW and drive the Arduino from them, then program the mbed LPC1768 and the Raspberry Pi\'s GPIO, camera and sensors.',
-    },
-    {
-      icon: { src: '/icons/timer.svg', alt: 'Timer', width: 28, height: 28, wrap: true },
-      title: 'Real-Time and Multiprocessing',
-      details: 'Run FreeRTOS tasks and queues on the ESP32, then work with Linux processes, signals, pipes, semaphores, shared memory, threads and sockets.',
-    },
-  ],
+  // The home page: a sentence under the lab's name, and what the experiments cover, in one line
+  tagline: 'Arduino, LabVIEW, Mbed, the Raspberry Pi, FreeRTOS on the ESP32, and Linux processes, threads and sockets.',
+  topics: 'Serial buses, LabVIEW, Mbed, the Raspberry Pi, FreeRTOS, Linux processes and sockets.',
 
-  // Experiments that aren't written yet, listed (without a link) in the Experiment Navigator
+  // Experiments that aren't written yet, listed (dimmed, without a link) in the Lab Overview
   planned: [] as { n: number; title: string; topics: string }[],
 
   // Sidebar, bottom: tools to install and the manual
